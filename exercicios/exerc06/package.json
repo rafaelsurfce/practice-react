@@ -1,0 +1,26 @@
+{
+  "name": "exerc06",
+  "version": "1.0.0",
+  "description": "Atividade backend exercício06 Phonebook",
+  "keywords": [
+    "exerc06",
+    "FullStack",
+    "Phonebook",
+    "backend"
+  ],
+  "license": "ISC",
+  "author": "Rafaelsurfce",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
