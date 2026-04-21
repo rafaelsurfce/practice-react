@@ -33,11 +33,10 @@ function App() {
 
     const objectContact = {
       name: newContact.newName,
-      telefone: newContact.newTelefone,
-      id: String(contacts.length + 1),
+      number: newContact.newTelefone,
     }
 
-    personService.create(JSON.stringify(objectContact)).then((response) => {
+    personService.create(objectContact).then((response) => {
       setContacts(contacts.concat(response));
       setSucessMessage(`Added ${objectContact.name}`);
       setTimeout(() => { 

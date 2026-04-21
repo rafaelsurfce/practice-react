@@ -1,33 +1,20 @@
-//const http = require('http');                                       importa módulo 
+//const http = require('http');                                       importa módulo
+require('dotenv').config() 
 const express = require('express');
 const requestLoggen = require('./middlewares/loggen');
 const cors =  require('cors');
-const app = express();                                                  //inicia a aplicação EXPRESS                                             
+const app = express();                                                  //inicia a aplicação EXPRESS     
+const Note = require('./models/note');
 
+
+
+
+app.use(express.static('build'));
 app.use(express.json());                                                //permite receber requisições/fomurlários JSON
 app.use(requestLoggen);
 app.use(cors());                                                        //permite receber e fazer requisições de outro domínio                             
 
 const PORT = process.env.PORT || 3001;
-
-let notes = [
-    {
-        id: 1,
-        content: "HTML is easy",
-        important: true
-    },
-    {
-        id: 2,
-        content: "Browser can execute only JavaScript",
-        important: false
-    },
-    {
-        id: 3,
-        content: "GET and POST are the most important methods of HTTP protocol",
-        important: true
-    }
-]
-
 
 app.get('/', (request, response) => {                                   //ROTA RAIZ DA APLICAÇÃO REQUEST: RECEBE RESPONSE: RESPONDE
     response.send('<h1>Hello World!</h1>')  
@@ -39,14 +26,11 @@ app.get('/api/notes', (request, response) => {                          //ROTA P
 
 
 app.get('/api/notes/:id', (request, response) =>{                       //
-    const id = Number(request.params.id);                               //REQUEST CAPTURA O VALOR SOLICITADO EM FORMATO STRING E CONVERTE PARA NUMBER PARA COMPARAÇÃO
-    const note = notes.find(note => note.id === id);
-    if(note){                                                           //VERIFICA SE A NOTA FOI ENCONTRADA SE SIM ENVIA
+
+    Note.findById(request.params.id).then(note =>{
         response.json(note);
-    }else{                                                              //SE NÃO HOUVER É ENVIADO UM CÓDIGO DE ERRO 
-        response.status(404).end()
-    }
-    
+    })
+
 });
 
 app.delete('/api/notes/:id', (request, response) =>{
@@ -65,17 +49,16 @@ app.post('/api/notes', (request, response) =>{
         })
     }
 
-    const maxID = notes.length > 0 ? Math.max(...notes.map(n => n.id)):0; //descobre o maior id da lista
+    
 
-    const note = {
+    const note = new Note({
         content: body.content,
         important: body.important,
-        id: maxID + 1
-    }
+    })
     
-    notes = notes.concat(note);
-    console.log(note);
-    response.json(note);
+    note.save().then(savedNote => {
+        response.json(savedNote);
+    })
 })
 
 
@@ -84,7 +67,7 @@ app.post('/api/notes', (request, response) =>{
 });*/
 
 app.listen(PORT, ()=>{
-    console.log(`SERVER RUNNING ON PORT ${PORT}`);
+    console.log(`Acesse: http://localhost:${PORT}`);
 })
 
 
