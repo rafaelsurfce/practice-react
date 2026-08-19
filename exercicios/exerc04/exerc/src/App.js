@@ -42,7 +42,7 @@ function App() {
       setTimeout(() => { 
         setSucessMessage(null);
       }, 5000)
-    })
+    }).catch(error => console.log("Error de validação"))
 
     setNewContato({
       newName: '',

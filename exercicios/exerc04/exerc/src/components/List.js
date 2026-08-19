@@ -5,7 +5,7 @@ const List = ({contacts, actionDelete}) => {
             <h1>Numbers</h1>
             <ul>
                 {
-                    contacts.map((contact) => <li key={contact.id}>{contact.name} {contact.telefone} <button onClick={()=>actionDelete(contact.id, contact.name)}>Delete</button></li>)
+                    contacts.map((contact) => <li key={contact.id}>{contact.name} {contact.phone} <button onClick={()=>actionDelete(contact.id, contact.name)}>Delete</button></li>)
                 }
             </ul>
         </div>

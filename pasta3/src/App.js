@@ -47,7 +47,7 @@ function App() {
   const toggleImportanceOf = (id) => {
     const note = notes.find(note => note.id === id);              //busca a nota que quer modificar com base no ID
     const changedNote = { ...note, important: !note.important }
-    //PEGA A COPIA DA NOTA ENCONTADA NO COMANDO ANTERIOR E MODIFICA SOMENTE O ATRIBUTO "IMPORTANT"
+    //PEGA A COPIA DA NOTA ENCONTRADA NO COMANDO ANTERIOR E MODIFICA SOMENTE O ATRIBUTO "IMPORTANT"
 
     noteService.update(id, changedNote).then(response => {
       setNotes(notes.map(note => note.id !== id ? note : response));
